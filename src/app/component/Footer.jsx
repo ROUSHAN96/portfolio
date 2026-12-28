@@ -1,49 +1,90 @@
-import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCode, faEnvelope } from "@fortawesome/free-solid-svg-icons";
+"use client";
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowUp } from "lucide-react";
+import { NAV_LINKS, PROFILE, SOCIALS } from "@/data/portfolio";
 
-const EMAIL = "rajroushan100@gmail.com";
+const BackToTop = () => {
+  const [visible, setVisible] = useState(false);
 
-const SOCIAL_LINKS = [
-  { label: "GitHub", href: "https://github.com/ROUSHAN96" },
-  { label: "LeetCode", href: "https://leetcode.com/u/ROUSHAN_RAJ_17/" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/roushan-raj-8315a62b8/" },
-  { label: "X (Twitter)", href: "https://x.com/ROUSHAN_RAJ_17" },
-];
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 700);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.a
+          href="#top"
+          aria-label="Back to top"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 16 }}
+          className="fixed right-5 bottom-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background shadow-xl transition hover:-translate-y-1 hover:bg-accent sm:right-8 sm:bottom-8"
+        >
+          <ArrowUp size={20} />
+        </motion.a>
+      )}
+    </AnimatePresence>
+  );
+};
 
 const Footer = () => {
   return (
-    <footer className="mt-20">
-      <div className="text-center">
-        <p className="flex items-center justify-center gap-2 text-xl font-semibold">
-          <FontAwesomeIcon icon={faCode} className="text-teal-700" aria-hidden="true" />
-          Roushan Raj
-        </p>
-        <a
-          href={`mailto:${EMAIL}`}
-          className="mx-auto mt-2 flex w-max items-center gap-2 hover:text-red-600"
-        >
-          <FontAwesomeIcon icon={faEnvelope} aria-hidden="true" />
-          {EMAIL}
-        </a>
+    <footer className="mt-10 border-t border-border bg-surface/50 backdrop-blur">
+      <div className="container-page py-12">
+        <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
+          <div className="text-center md:text-left">
+            <a href="#top" className="inline-flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-2 text-sm font-bold text-white">
+                RR
+              </span>
+              <span className="text-lg font-semibold">{PROFILE.name}</span>
+            </a>
+            <p className="mt-2 text-sm text-muted">Full-Stack Developer · Software Engineer</p>
+          </div>
+
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+            {NAV_LINKS.map(({ id, label }) => (
+              <li key={id}>
+                <a href={`#${id}`} className="text-muted transition hover:text-accent">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <ul className="flex gap-2.5">
+            {SOCIALS.map(({ label, href, icon: Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted transition hover:border-accent hover:text-accent"
+                >
+                  <Icon size={16} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-border pt-6 text-sm text-muted sm:flex-row">
+          <p>
+            &copy; {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
+          </p>
+          <a href={`mailto:${PROFILE.email}`} className="transition hover:text-accent">
+            {PROFILE.email}
+          </a>
+        </div>
       </div>
-      <div className="mx-[10%] mt-12 items-center justify-between border-t border-gray-400 py-6 text-center sm:flex">
-        <p>&copy; {new Date().getFullYear()} Roushan Raj. All rights reserved.</p>
-        <ul className="mt-4 flex flex-wrap items-center justify-center gap-6 sm:mt-0 sm:gap-10">
-          {SOCIAL_LINKS.map(({ label, href }) => (
-            <li key={label}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-red-600"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <BackToTop />
     </footer>
   );
 };

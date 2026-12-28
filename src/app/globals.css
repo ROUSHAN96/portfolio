@@ -1,16 +1,151 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens ---------- */
+:root {
+  --background: #f7f8fb;
+  --surface: #ffffff;
+  --surface-muted: #f1f4f9;
+  --foreground: #0b1220;
+  --muted: #4b5567;
+  --border: #e3e8f0;
+  --accent: #0d9488;
+  --accent-strong: #0f766e;
+  --accent-2: #7c3aed;
+  --accent-soft: rgba(13, 148, 136, 0.1);
+  --grid-line: rgba(15, 23, 42, 0.05);
+  --glow-1: rgba(20, 184, 166, 0.22);
+  --glow-2: rgba(124, 58, 237, 0.16);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #050a16;
+  --surface: #0c1424;
+  --surface-muted: #111b2e;
+  --foreground: #e8edf5;
+  --muted: #9aa6ba;
+  --border: #1c2840;
+  --accent: #2dd4bf;
+  --accent-strong: #5eead4;
+  --accent-2: #a78bfa;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --grid-line: rgba(148, 163, 184, 0.06);
+  --glow-1: rgba(45, 212, 191, 0.16);
+  --glow-2: rgba(139, 92, 246, 0.18);
+  color-scheme: dark;
+}
+
 @theme inline {
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-ovo), ui-serif, Georgia, serif;
-  --animate-aurora: aurora 60s linear infinite;
-  @keyframes aurora {
-    from {
-      background-position: 50% 50%, 50% 50%;
-    }
-    to {
-      background-position: 350% 50%, 350% 50%;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-2: var(--accent-2);
+  --color-accent-soft: var(--accent-soft);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
     }
   }
+}
+
+/* ---------- Reusable utilities ---------- */
+@utility container-page {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(110deg, var(--accent) 10%, var(--accent-2) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility card {
+  border: 1px solid var(--border);
+  background-color: color-mix(in oklab, var(--surface) 82%, transparent);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@utility card-hover {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  &:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+    box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+}
+
+/* Decorative page background: soft colour glows over a faint grid. */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 10% -10%, var(--glow-1), transparent 60%),
+    radial-gradient(50rem 35rem at 100% 10%, var(--glow-2), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 110%, var(--glow-1), transparent 60%);
+}
+
+.page-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+}
+
+/* Typewriter cursor colour */
+.Typewriter__cursor {
+  color: var(--accent);
+  font-weight: 300;
 }

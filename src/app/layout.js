@@ -1,31 +1,20 @@
-import { Outfit, Ovo } from "next/font/google";
-import { config } from "@fortawesome/fontawesome-svg-core";
-import "@fortawesome/fontawesome-svg-core/styles.css";
+import { Outfit } from "next/font/google";
 import "./globals.css";
-
-// Font Awesome CSS is imported above, so stop it from injecting its own at runtime.
-config.autoAddCss = false;
+import MotionProvider from "./component/MotionProvider";
 
 const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   variable: "--font-outfit",
   display: "swap",
 });
 
-const ovo = Ovo({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-ovo",
-  display: "swap",
-});
-
 const description =
-  "Portfolio of Roushan Raj, a full-stack web developer from India building responsive web applications with React, Next.js, Node.js and Tailwind CSS, with a strong interest in machine learning.";
+  "Portfolio of Roushan Raj, a Computer Science student at NIT Arunachal Pradesh, full-stack developer and former Software Engineering Intern at Accenture. Builds scalable web apps with React, Next.js, Node.js, PostgreSQL and Docker, plus deep learning projects.";
 
 export const metadata = {
   title: {
-    default: "Roushan Raj | Full-Stack Web Developer",
+    default: "Roushan Raj | Full-Stack Developer & Software Engineer",
     template: "%s | Roushan Raj",
   },
   description,
@@ -35,52 +24,59 @@ export const metadata = {
   keywords: [
     "Roushan Raj",
     "Full-Stack Developer",
+    "Software Engineer",
     "Web Developer",
     "React",
     "Next.js",
     "Node.js",
-    "Tailwind CSS",
+    "PostgreSQL",
+    "TypeScript",
     "Machine Learning",
+    "Accenture",
+    "Software Engineering Intern",
+    "NIT Arunachal Pradesh",
     "Portfolio",
   ],
   openGraph: {
     type: "website",
-    title: "Roushan Raj | Full-Stack Web Developer",
+    title: "Roushan Raj | Full-Stack Developer & Software Engineer",
     description,
     siteName: "Roushan Raj",
     locale: "en_IN",
   },
   twitter: {
     card: "summary",
-    title: "Roushan Raj | Full-Stack Web Developer",
+    title: "Roushan Raj | Full-Stack Developer & Software Engineer",
     description,
     creator: "@ROUSHAN_RAJ_17",
   },
 };
 
 export const viewport = {
-  themeColor: "#0f766e",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f8fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#050a16" },
+  ],
 };
+
+// Applies the saved (or system) colour theme before the first paint to avoid a flash.
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${outfit.variable} ${ovo.variable} scroll-smooth bg-[linear-gradient(60deg,_rgb(247,_149,_51),_rgb(243,_112,_85),_rgb(239,_78,_123),_rgb(161,_102,_171),_rgb(80,_115,_184),_rgb(16,_152,_173),_rgb(7,_179,_155),_rgb(111,_186,_130))]`}
-    >
-      <body className="font-sans antialiased leading-8 overflow-x-hidden text-gray-900">
-        <video
-          src="/vid2.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          tabIndex={-1}
-          className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover opacity-40 contrast-75 motion-reduce:hidden"
-        />
-        {children}
+    <html lang="en" className={outfit.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-screen overflow-x-hidden font-sans leading-relaxed">
+        <a
+          href="#main"
+          className="sr-only z-[100] rounded-lg bg-accent px-4 py-2 font-medium text-background focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        >
+          Skip to content
+        </a>
+        <div className="page-backdrop" aria-hidden="true" />
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

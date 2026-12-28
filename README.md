@@ -2,15 +2,20 @@
 
 Personal portfolio website of **Roushan Raj**, a full-stack web developer based in India.
 
-Built with [Next.js](https://nextjs.org) (App Router, static export), [Tailwind CSS v4](https://tailwindcss.com), [Motion](https://motion.dev) for animations and [Font Awesome](https://fontawesome.com) icons.
+Built with [Next.js](https://nextjs.org) (App Router, static export), [Tailwind CSS v4](https://tailwindcss.com), [Motion](https://motion.dev) for animations and [Lucide](https://lucide.dev) and [React Icons](https://react-icons.github.io/react-icons/) icons.
+
+## Features
+
+- Light and dark themes (follows the system setting, remembers the visitor's choice)
+- Fully responsive layout from phones to wide desktops
+- Navbar that highlights the current section, reading-progress bar and back-to-top button
+- Project gallery with category filters
+- Accessible: keyboard focus styles, skip link, labelled controls, and reduced-motion support
+- Contact form powered by [Web3Forms](https://web3forms.com)
 
 ## Sections
 
-- **Home** – introduction, contact and resume links
-- **About** – background, education and tech stack
-- **Services** – web development, machine learning, deep learning and AI
-- **Projects** – selected work with live demos and source code
-- **Contact** – message form powered by [Web3Forms](https://web3forms.com)
+Home · About · Experience & Education · Achievements · Skills · Projects · Services · Contact
 
 ## Getting started
 
@@ -43,24 +48,29 @@ NEXT_PUBLIC_WEB3FORMS_KEY=your-access-key
 ## Project structure
 
 ```
-src/app/
-├── layout.js           # Root layout, fonts, SEO metadata, background video
-├── page.js             # Home page composed of the sections below
-├── globals.css         # Tailwind setup and theme fonts
-└── component/
-    ├── Navbar.jsx
-    ├── header.jsx
-    ├── About.jsx
-    ├── Services.jsx
-    ├── Work.jsx
-    ├── Contact.jsx
-    ├── Footer.jsx
-    └── SectionHeading.jsx
-public/
-├── assets/             # Images and tech-stack icons
-└── vid2.mp4            # Background video
+src/
+├── data/portfolio.js        # ALL site content: profile, experience, projects, skills…
+└── app/
+    ├── layout.js            # Root layout, fonts, SEO metadata, theme bootstrapping
+    ├── page.js              # Home page composed of the sections
+    ├── globals.css          # Design tokens (light/dark), Tailwind theme, utilities
+    └── component/
+        ├── ui.jsx           # Shared Section, SectionHeading, Reveal, Tag, ButtonLink
+        ├── Navbar.jsx, ThemeToggle.jsx, MotionProvider.jsx
+        └── header.jsx, About.jsx, Experience.jsx, Skills.jsx,
+            Work.jsx, Services.jsx, Contact.jsx, Footer.jsx
+public/assets/               # Profile photo and project images
 ```
 
 ## Deployment
 
 `npm run build` produces a fully static site in `out/` that can be hosted on GitHub Pages, Netlify, Vercel or any static host.
+
+## Updating content
+
+Edit `src/data/portfolio.js`; no markup changes are needed:
+
+- `PROFILE`: name, tagline, CGPA, resume link, email, location
+- `TIMELINE` / `ACHIEVEMENTS`: experience, education and achievements
+- `SKILL_GROUPS`: skills by category
+- `PROJECTS`: projects (add `image` for a screenshot cover, `source` for a GitHub link, `featured: true` to badge it)
