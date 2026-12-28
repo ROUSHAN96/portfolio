@@ -1,166 +1,145 @@
-import React, { use, useEffect, useRef, useState } from "react";
-import Image from "next/image";
+"use client";
+import React, { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faRightLong,
-  faCircleXmark,
-  faHouse,
-  faUser,
-  faBriefcase,
-  faWebAwesome,
-  faPhone,
   faBars,
-  faHeart,
+  faBriefcase,
+  faCode,
   faComment,
+  faHouse,
+  faPhone,
+  faUser,
+  faWebAwesome,
+  faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 
+const NAV_LINKS = [
+  { href: "#top", label: "Home", icon: faHouse },
+  { href: "#about", label: "About Me", icon: faUser },
+  { href: "#services", label: "Services", icon: faBriefcase },
+  { href: "#work", label: "My Work", icon: faWebAwesome },
+  { href: "#contact", label: "Contact Me", icon: faPhone },
+];
+
+const LINKEDIN_URL = "https://www.linkedin.com/in/roushan-raj-8315a62b8/";
+
 const Navbar = () => {
-  const [isScroll, setIsScroll] = useState(false);
-  const sidemenuref = useRef();
-  const openmenu = () => {
-    sidemenuref.current.style.transform = "translateX(-16rem)";
-  };
-  const closemenu = () => {
-    sidemenuref.current.style.transform = "translateX(16rem)";
-  };
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScroll(true);
-      } else {
-        setIsScroll(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMenuOpen]);
+
+  const closeMenu = () => setIsMenuOpen(false);
+
   return (
-    <>
-      {/* <div>
-        <Image
-          src="/Users/roushanraj/Documents/profile/src/assets/cat.4208.jpg"
-          alt="nav-bg"
-          width={24}
-          height={24}
-          className="w-full"
-        />
-      </div> */}
-      <nav
-        className={
-          'w-full fixed px-5 lg:px-20 xl:px-[8%] py-0 flex items-center justify-between z-50 ${isScroll ? "bg-white bg-opacity-50 backdrop-blur-sm shadow-lg" : ""}'
-        }
+    <nav
+      aria-label="Main navigation"
+      className={`fixed top-0 z-50 flex w-full items-center justify-between px-5 py-3 transition-colors duration-300 lg:px-20 xl:px-[8%] ${
+        isScrolled ? "bg-white/60 shadow-lg backdrop-blur-sm" : ""
+      }`}
+    >
+      <a
+        href="#top"
+        aria-label="Roushan Raj, back to top"
+        className="flex items-center gap-2 text-lg font-semibold tracking-wide"
       >
-        <a href="#top">
-          <FontAwesomeIcon icon={faHeart} />
-          {/* <Image
-            src="/assets/hero.jpeg"
-            alt="Logo"
-            width={24}
-            height={24}
-            className="w-24 cursor-pointer mr-14"
-          /> */}
+        <FontAwesomeIcon icon={faCode} className="text-teal-700" />
+        <span>Roushan Raj</span>
+      </a>
+
+      <ul
+        className={`hidden items-center gap-6 rounded-full px-12 py-3 md:flex lg:gap-8 ${
+          isScrolled ? "" : "bg-white/50 shadow-sm"
+        }`}
+      >
+        {NAV_LINKS.map(({ href, label }) => (
+          <li key={href}>
+            <a
+              href={href}
+              className="relative font-serif after:block after:h-[2px] after:w-0 after:bg-blue-800 after:transition-all after:duration-300 after:content-[''] hover:text-red-600 hover:after:w-full"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex items-center gap-4">
+        <a
+          href={LINKEDIN_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ml-4 hidden items-center gap-3 rounded-full border border-gray-500 px-10 py-2.5 font-serif duration-500 hover:bg-teal-50 lg:flex"
+        >
+          Let&apos;s Connect
+          <FontAwesomeIcon icon={faComment} />
         </a>
-        <ul
-          className={
-            'hidden md:flex items-center gap-6 lg:gap-8 rounded-full px-12 py-3 ${isScroll ? "" : "bg-white shadow-sm bg-opacity-50" }'
-          }
+        <button
+          type="button"
+          className="ml-3 block md:hidden"
+          onClick={() => setIsMenuOpen(true)}
+          aria-label="Open menu"
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
         >
-          <li>
-            <a
-              className="font-serif relative after:content-[''] after:block after:w-0 after:h-[2px] after:bg-blue-800 after:transition-all after:duration-300 hover:after:w-full hover:text-red-600"
-              href="#top"
-            >
-              Home
-            </a>
-          </li>
-          <li>
-            <a
-              className="font-serif relative after:content-[''] after:block after:w-0 after:h-[2px] after:bg-blue-800 after:transition-all after:duration-300 hover:after:w-full hover:text-red-600"
-              href="#about"
-            >
-              About Me
-            </a>
-          </li>
-          <li>
-            <a
-              className="font-serif relative after:content-[''] after:block after:w-0 after:h-[2px] after:bg-blue-800 after:transition-all after:duration-300 hover:after:w-full hover:text-red-600"
-              href="#services"
-            >
-              Services
-            </a>
-          </li>
-          <li>
-            <a
-              className="font-serif relative after:content-[''] after:block after:w-0 after:h-[2px] after:bg-blue-800 after:transition-all after:duration-300 hover:after:w-full hover:text-red-600"
-              href="#work"
-            >
-              My Work
-            </a>
-          </li>
-          <li>
-            <a
-              className="font-serif relative after:content-[''] after:block after:w-0 after:h-[2px] after:bg-blue-800 after:transition-all after:duration-300 hover:after:w-full hover:text-red-600"
-              href="#contact"
-            >
-              Contact Me
-            </a>
-          </li>
-        </ul>
-        <div className="flex items-center gap-4">
-          <a
-            href="https://www.linkedin.com/in/roushan-raj-8315a62b8/"
-            className="font-serif hidden lg:flex items-center gap-3 px-10 py-2.5 border border-gray-500 rounded-full ml-4 hover:bg-teal-50 duration-500"
-          >
-            Lets's Connect
-            <FontAwesomeIcon icon={faComment} />
-          </a>
-          <button className="block md:hidden ml-3" onClick={openmenu}>
-            <FontAwesomeIcon icon={faBars} />
-          </button>
-        </div>
+          <FontAwesomeIcon icon={faBars} className="text-xl" />
+        </button>
+      </div>
 
-        {/* mobile menu  */}
-
-        <ul
-          ref={sidemenuref}
-          className="flex md:hidden flex-col gap-4 py-20 px-10 fixed -right-64 top-0 bottom-0 w-50 z-50 h-screen bg-teal-100 transition duration-500"
+      {/* Mobile menu */}
+      {isMenuOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/30 md:hidden"
+          onClick={closeMenu}
+          aria-hidden="true"
+        />
+      )}
+      <div
+        id="mobile-menu"
+        className={`fixed top-0 right-0 bottom-0 z-50 h-screen w-64 bg-teal-100 px-10 py-20 shadow-xl transition-transform duration-500 md:hidden ${
+          isMenuOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+        aria-hidden={!isMenuOpen}
+        inert={!isMenuOpen}
+      >
+        <button
+          type="button"
+          className="absolute top-6 right-6"
+          onClick={closeMenu}
+          aria-label="Close menu"
         >
-          <div className="absolute right-6 top-6" onClick={closemenu}>
-            <FontAwesomeIcon icon={faCircleXmark} />
-          </div>
-          <li>
-            <a className="font-serif" onClick={closemenu} href="#top">
-              <FontAwesomeIcon icon={faHouse} />
-              HOME
-            </a>
-          </li>
-          <li>
-            <a className="font-serif" onClick={closemenu} href="#about">
-              <FontAwesomeIcon icon={faUser} />
-              ABOUT
-            </a>
-          </li>
-          <li>
-            <a className="font-serif" onClick={closemenu} href="#services">
-              <FontAwesomeIcon icon={faBriefcase} />
-              SERVICES
-            </a>
-          </li>
-          <li>
-            <a className="font-serif" onClick={closemenu} href="#work">
-              <FontAwesomeIcon icon={faWebAwesome} />
-              PROJECTS
-            </a>
-          </li>
-          <li>
-            <a className="font-serif" onClick={closemenu} href="#contact">
-              <FontAwesomeIcon icon={faPhone} />
-              CONTACT
-            </a>
-          </li>
+          <FontAwesomeIcon icon={faXmark} className="text-xl" />
+        </button>
+        <ul className="flex flex-col gap-4">
+          {NAV_LINKS.map(({ href, label, icon }) => (
+            <li key={href}>
+              <a
+                href={href}
+                onClick={closeMenu}
+                className="flex items-center gap-3 font-serif uppercase"
+              >
+                <FontAwesomeIcon icon={icon} className="w-4" />
+                {label}
+              </a>
+            </li>
+          ))}
         </ul>
-      </nav>
-    </>
+      </div>
+    </nav>
   );
 };
 

@@ -4,355 +4,141 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  faCode,
+  faLanguage,
   faUserGraduate,
-  faVolumeHigh,
-  faWebAwesome,
 } from "@fortawesome/free-solid-svg-icons";
+import SectionHeading from "./SectionHeading";
+
+const HIGHLIGHTS = [
+  {
+    icon: faUserGraduate,
+    title: "Education",
+    description: "National Institute of Technology, Arunachal Pradesh",
+  },
+  {
+    icon: faCode,
+    title: "Projects",
+    description: "Algorithm visualizers, ML models and full-stack web apps",
+    href: "#work",
+  },
+  {
+    icon: faLanguage,
+    title: "Languages",
+    description: "Fluent in English and Hindi",
+  },
+];
+
+const TECH_STACK = [
+  { name: "C", file: "c.png" },
+  { name: "C++", file: "cpp.png" },
+  { name: "Java", file: "java.png" },
+  { name: "Python", file: "python.png" },
+  { name: "HTML5", file: "html.png" },
+  { name: "CSS3", file: "css.png" },
+  { name: "JavaScript", file: "javascript.png" },
+  { name: "TypeScript", file: "typescript.png" },
+  { name: "React", file: "reactjs.png" },
+  { name: "Redux", file: "redux.png" },
+  { name: "Next.js", file: "nextjs.png" },
+  { name: "Tailwind CSS", file: "tailwindcss.png" },
+  { name: "Node.js", file: "nodejs.png" },
+  { name: "Express", file: "express.png" },
+  { name: "MySQL", file: "mysql.png" },
+  { name: "MongoDB", file: "mongodb.png" },
+  { name: "Git", file: "git.png" },
+  { name: "GitHub", file: "github.png" },
+];
+
+const cardClass =
+  "block h-full rounded-xl border-[0.5px] border-gray-400 bg-gray-300/90 p-6 duration-500 hover:-translate-y-1 hover:bg-teal-500 hover:shadow-lg hover:shadow-black";
 
 const About = () => {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-      id="about"
-      className="w-full px-[12%] py-10 scroll-mt-20"
-    >
-      <motion.h4
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className="text-center mb-2 mt-30 text-lg font-sans "
-      >
-        Introduction
-      </motion.h4>
-      <motion.h2
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-        className="text-center text-5xl font-sans"
-      >
-        About Me
-      </motion.h2>
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        className="flex w-full flex-col lg:flex-row items-center gap-20 my-10"
-      >
+    <section id="about" className="w-full scroll-mt-20 px-[8%] py-10 sm:px-[12%]">
+      <SectionHeading eyebrow="Introduction" title="About Me" />
+
+      <div className="my-10 flex w-full flex-col items-center gap-12 lg:flex-row lg:gap-20">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="w-[20rem] sm:w-[30rem] rounded-3xl max-w-none"
+          className="w-full max-w-[20rem] sm:max-w-[30rem]"
         >
           <Image
             src="/assets/hero.jpeg"
-            alt="profile-photo"
+            alt="Roushan Raj"
             width={512}
             height={512}
-            className="w-full h-full rounded-3xl"
+            className="h-auto w-full rounded-3xl object-cover shadow-xl"
           />
         </motion.div>
+
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.4 }}
           className="flex-1"
         >
-          <p className="mb-10 max-w-2xl font-sans">
-            Hello! I'm Roushan Raj, a frontend web developer based in India. I
-            specialize in creating beautiful and functional user interfaces
-            using modern web technologies. With a passion for crafting
-            responsive and accessible web applications, I strive to deliver
-            exceptional user experiences. When I'm not coding, you can find me
-            exploring new technologies, reading about design trends, or enjoying
-            a good cup of Tea.
+          <p className="mb-10 max-w-2xl">
+            Hello! I&apos;m Roushan Raj, a full-stack web developer based in
+            India. I enjoy turning ideas into clean, responsive and accessible
+            web applications, and I care about the details that make an
+            experience feel effortless. Alongside web development I work on
+            machine learning and deep learning projects. When I&apos;m not
+            coding, you&apos;ll find me exploring new technologies, reading about
+            design trends, or enjoying a good cup of tea.
           </p>
 
-          <motion.ul
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl"
-          >
-            <motion.li
-              whilehover={{ scale: 1.05 }}
-              className="bg-gray-300 border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-teal-500 hover:-translate-y-1 duration-500 hover:shadow-black hover:shadow-lg"
-            >
-              <FontAwesomeIcon icon={faUserGraduate} />
-              <h3 className="my-4 font-sans text-gray-700">Education</h3>
-              <p className="text-gray-600 text-sm">
-                National Institute Of Technology Arunachal Pradesh
-              </p>
-            </motion.li>
-            <motion.li
-              whilehover={{ scale: 1.05 }}
-              className="bg-gray-300 border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-teal-500 hover:-translate-y-1 duration-500 hover:shadow-black hover:shadow-lg"
-            >
-              <FontAwesomeIcon icon={faWebAwesome} />
-              <h3 className="my-4 font-sans text-gray-700">Projects</h3>
-              <p className="text-gray-600 text-sm">
-                Scroll down to check my Projects
-              </p>
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.05 }}
-              className="bg-gray-300 border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-teal-500 hover:-translate-y-1 duration-500 hover:shadow-black hover:shadow-lg"
-            >
-              <FontAwesomeIcon icon={faVolumeHigh} />
-              <h3 className="my-4 font-sans text-gray-700">Languages</h3>
-              <p className="text-gray-600 text-sm">
-                Fluent in English and Hindi
-              </p>
-            </motion.li>
-          </motion.ul>
-          <motion.h4
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 1.3 }}
-            className="my-g text-gray-700 font-sana"
-          >
-            Languages I Use :
-          </motion.h4>
-          <motion.ul
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.5 }}
-            className="grid grid-cols-6 items-center gap-3 sm:gap-5"
-          >
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/c.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 sm:w-500 bg-cover"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/cpp.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 sm:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/java.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 sm:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/python.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 sm:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/html.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 sm:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/css.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 sm:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/javascript.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 sm:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/reactjs.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 sm:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/nextjs.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 sm:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/nodejs.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 sm:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/express.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 lg:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/tailwindcss.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 lg:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/typescript.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 lg:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/redux.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 lg:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/mysql.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 lg:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/mongodb.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 lg:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/git.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 lg:w-500"
-              />
-            </motion.li>
-            <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/github.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 lg:w-500"
-              />
-            </motion.li>
-            {/* <motion.li
-              whileHover={{ scale: 1.1 }}
-              className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500"
-            >
-              <Image
-                src="/assets/vscode.png"
-                alt="Tool"
-                width={20}
-                height={20}
-                className="w-5 lg:w-500"
-              />
-            </motion.li> */}
-          </motion.ul>
+          <ul className="grid max-w-2xl grid-cols-1 gap-6 sm:grid-cols-3">
+            {HIGHLIGHTS.map(({ icon, title, description, href }) => {
+              const content = (
+                <>
+                  <FontAwesomeIcon icon={icon} className="text-xl" aria-hidden="true" />
+                  <h3 className="my-4 font-semibold text-gray-800">{title}</h3>
+                  <p className="text-sm leading-6 text-gray-700">{description}</p>
+                </>
+              );
+              return (
+                <motion.li key={title} whileHover={{ scale: 1.05 }}>
+                  {href ? (
+                    <a href={href} className={cardClass}>
+                      {content}
+                    </a>
+                  ) : (
+                    <div className={cardClass}>{content}</div>
+                  )}
+                </motion.li>
+              );
+            })}
+          </ul>
+
+          <h3 className="mt-10 mb-4 font-semibold text-gray-800">
+            Languages &amp; Tools
+          </h3>
+          <ul className="flex flex-wrap items-center gap-3 sm:gap-5">
+            {TECH_STACK.map(({ name, file }) => (
+              <motion.li
+                key={name}
+                whileHover={{ scale: 1.1 }}
+                title={name}
+                className="flex aspect-square w-12 items-center justify-center rounded-lg border border-gray-400 bg-white/40 duration-500 hover:-translate-y-1 sm:w-14"
+              >
+                <Image
+                  src={`/assets/${file}`}
+                  alt={name}
+                  width={28}
+                  height={28}
+                  className="h-6 w-6 object-contain sm:h-7 sm:w-7"
+                />
+              </motion.li>
+            ))}
+          </ul>
         </motion.div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </section>
   );
 };
 

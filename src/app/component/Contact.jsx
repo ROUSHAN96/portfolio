@@ -1,120 +1,153 @@
 "use client";
-import React from "react";
-import Image from "next/image";
-import { useState } from "react";
+import React, { useState } from "react";
 import { motion } from "motion/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
+import { faPaperPlane, faSpinner } from "@fortawesome/free-solid-svg-icons";
+import SectionHeading from "./SectionHeading";
+
+// Web3Forms access keys are designed to be public (they only allow sending to the owner's inbox).
+const WEB3FORMS_ACCESS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "554bb72f-56fa-4b59-8fe9-9d912e21908e";
+
+const inputClass =
+  "w-full rounded-md border-[0.5px] border-gray-400 bg-white p-3 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-500/40";
 
 const Contact = () => {
-  const [result, setResult] = React.useState("");
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [message, setMessage] = useState("");
 
   const onSubmit = async (event) => {
     event.preventDefault();
-    setResult("Sending....");
-    const formData = new FormData(event.target);
+    const form = event.currentTarget;
+    setStatus("sending");
+    setMessage("Sending…");
 
-    formData.append("access_key", "554bb72f-56fa-4b59-8fe9-9d912e21908e");
+    const formData = new FormData(form);
+    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+    formData.append("subject", "New message from your portfolio");
 
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData,
-    });
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await response.json();
 
-    const data = await response.json();
-
-    if (data.success) {
-      setResult("Form Submitted Successfully");
-      event.target.reset();
-    } else {
-      console.log("Error", data);
-      setResult(data.message);
+      if (response.ok && data.success) {
+        setStatus("success");
+        setMessage("Thanks! Your message has been sent. I'll get back to you soon.");
+        form.reset();
+      } else {
+        throw new Error(data.message || "Something went wrong.");
+      }
+    } catch (error) {
+      setStatus("error");
+      setMessage(
+        `Sorry, your message could not be sent (${error.message}). Please try again or email me directly.`
+      );
     }
   };
+
+  const isSending = status === "sending";
+
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-      id="contact"
-      className="w-full px-[12%] py-10 scroll-mt-20 bg-no-repeat bg-center bg-[length:90%_auto]"
-    >
-      <motion.h4
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className="text-center mb-2 text-lg font-sans "
-      >
-        Connect With Me
-      </motion.h4>
-      <motion.h2
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-        className="text-center text-5xl font-sans"
-      >
-        Get In Touch
-      </motion.h2>
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.7 }}
-        className="text-center max-w-2xl mx-auto mt-5 mb-12 font-sans"
-      >
-        {" "}
-        I would love to hear from you! Whether you have a question, want to
-        collaborate, or just want to say hello, feel free to reach out.
-      </motion.p>
+    <section id="contact" className="w-full scroll-mt-20 px-[8%] py-10 sm:px-[12%]">
+      <SectionHeading eyebrow="Connect With Me" title="Get In Touch">
+        I&apos;d love to hear from you! Whether you have a question, a project in
+        mind, or just want to say hello, feel free to reach out.
+      </SectionHeading>
+
       <motion.form
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.9 }}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: 0.3 }}
         onSubmit={onSubmit}
-        className="max-w-2xl mx-auto"
+        className="mx-auto max-w-2xl"
       >
-        <div className="grid grid-cols-2 gap-6 mt-10 mb-8">
-          <motion.input
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 1.1 }}
-            type="text"
-            placeholder="Enter your name"
-            required
-            className="flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white"
-            name="name"
-          />
-          <motion.input
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 1.2 }}
-            type="email"
-            placeholder="Enter your email"
-            required
-            className="flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white"
-            name="email"
-          />
+        {/* Honeypot field to filter out spam bots */}
+        <input
+          type="checkbox"
+          name="botcheck"
+          className="hidden"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
+
+        <div className="mt-10 mb-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div>
+            <label htmlFor="contact-name" className="sr-only">
+              Name
+            </label>
+            <input
+              id="contact-name"
+              type="text"
+              name="name"
+              placeholder="Enter your name"
+              autoComplete="name"
+              required
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-email" className="sr-only">
+              Email
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              autoComplete="email"
+              required
+              className={inputClass}
+            />
+          </div>
         </div>
-        <motion.textarea
-          initial={{ opacity: 0, y: 100 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 1.3 }}
-          rows="6"
+
+        <label htmlFor="contact-message" className="sr-only">
+          Message
+        </label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows={6}
           placeholder="Enter your message"
           required
-          className="w-full p-4 outline-none border-[0.5px] border-gray-400 rounded-md bg-white mb-6"
-          name="message"
-        ></motion.textarea>
+          className={`${inputClass} mb-6 p-4`}
+        />
+
         <motion.button
-          whileHover={{ scale: 1.05 }}
+          whileHover={isSending ? undefined : { scale: 1.05 }}
           transition={{ duration: 0.3 }}
           type="submit"
-          className="py-3 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500"
+          disabled={isSending}
+          className="mx-auto flex w-max items-center justify-between gap-2 rounded-full bg-black/80 px-8 py-3 text-white duration-500 hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Submit Now <FontAwesomeIcon icon={faPaperPlane} />
+          {isSending ? "Sending" : "Submit Now"}
+          <FontAwesomeIcon
+            icon={isSending ? faSpinner : faPaperPlane}
+            spin={isSending}
+            aria-hidden="true"
+          />
         </motion.button>
-        <p className="mt-4">{result}</p>
+
+        <p
+          role="status"
+          aria-live="polite"
+          className={`mt-4 text-center ${
+            status === "error"
+              ? "text-red-700"
+              : status === "success"
+                ? "text-green-800"
+                : ""
+          }`}
+        >
+          {message}
+        </p>
       </motion.form>
-    </motion.div>
+    </section>
   );
 };
 
